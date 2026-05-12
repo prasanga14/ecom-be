@@ -1,7 +1,9 @@
+import { Order } from 'src/orders/entities/order.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -25,6 +27,9 @@ export class User {
 
   @Column({ default: 'user' })
   role: string;
+
+  @OneToMany(()=> Order, order => order.user)
+  orders: Order[]
 
   @CreateDateColumn()
   createdAt: Date;

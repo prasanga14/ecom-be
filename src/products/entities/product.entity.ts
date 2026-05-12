@@ -1,10 +1,12 @@
 import { Category } from 'src/categories/entities/category.entity';
+import { OrderItem } from 'src/orders/entities/order-item.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -17,7 +19,7 @@ export class Product {
   @Column()
   name: string;
 
-  @Column()
+  @Column('decimal')
   price: number;
 
   @Column()
@@ -38,6 +40,9 @@ export class Product {
   })
   @JoinColumn({ name: 'categoryId' })
   category: Category;
+
+  @OneToMany(() => OrderItem, (orderItem) => orderItem.product, { eager: true })
+  orderItems: OrderItem[];
 
   @CreateDateColumn()
   createdAt: Date;
