@@ -34,9 +34,8 @@ export class Order {
   @JoinColumn({ name: 'userId' })
   user: User;
 
-
-  @OneToMany(()=> OrderItem, orderItem => orderItem.order)
-  orderItems: OrderItem[]
+  @OneToMany(() => OrderItem, (orderItem) => orderItem.order)
+  orderItems: OrderItem[];
 
   @CreateDateColumn()
   createdAt: Date;
